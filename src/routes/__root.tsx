@@ -77,19 +77,59 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { name: "theme-color", content: "#0b2a4a" },
+      { title: "Joymedray Ltd | Healthcare Technology Partner in Kenya & Africa" },
+      {
+        name: "description",
+        content:
+          "Joymedray Ltd — medical equipment, hospital infrastructure, diagnostic technology and biomedical engineering solutions for governments, hospitals and donor programs across Kenya and Africa.",
+      },
+      { name: "author", content: "Joymedray Ltd" },
+      { property: "og:site_name", content: "Joymedray Ltd" },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: appCss,
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800;900&display=swap",
+      },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "Joymedray Ltd",
+          legalName: "Joymedray Limited",
+          url: "/",
+          description:
+            "Healthcare technology partner supplying medical equipment, hospital infrastructure and biomedical engineering services across Kenya and Africa.",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Westlands Business Park, Waiyaki Way",
+            addressLocality: "Nairobi",
+            addressCountry: "KE",
+          },
+          areaServed: ["Kenya", "Uganda", "Tanzania", "Rwanda", "Ethiopia", "Africa"],
+          contactPoint: [
+            {
+              "@type": "ContactPoint",
+              telephone: "+254-700-000000",
+              contactType: "sales",
+              areaServed: "Africa",
+              availableLanguage: ["English", "Swahili"],
+            },
+          ],
+          sameAs: [
+            "https://www.linkedin.com/",
+            "https://www.facebook.com/",
+          ],
+        }),
       },
     ],
   }),
