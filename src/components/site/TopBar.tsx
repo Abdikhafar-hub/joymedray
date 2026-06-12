@@ -34,7 +34,7 @@ export function TopBar() {
             <MessageCircle className="h-3.5 w-3.5" />
           </a>
           <a
-            href="/quotation"
+            href="/request-quotation"
             className="ml-2 inline-flex items-center rounded-sm bg-secondary px-3 py-1 font-semibold uppercase tracking-wider text-secondary-foreground hover:bg-secondary-light transition"
           >
             Request Quotation

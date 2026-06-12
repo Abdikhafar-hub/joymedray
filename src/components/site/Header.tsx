@@ -109,7 +109,7 @@ export function Header() {
               </Link>
             ))}
             <Link
-              to="/quotation"
+              to="/request-quotation"
               onClick={() => setOpen(false)}
               className="mt-3 mb-2 inline-flex items-center justify-center rounded-md bg-secondary text-secondary-foreground py-3 text-sm font-bold uppercase tracking-wider"
             >
