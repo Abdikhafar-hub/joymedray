@@ -209,7 +209,7 @@ function HomePage() {
               Explore Solutions <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              to="/quotation"
+              to="/request-quotation"
               className="inline-flex items-center gap-2 rounded-md bg-white/10 border border-white/30 text-white px-6 py-3.5 text-sm font-bold uppercase tracking-wider hover:bg-white hover:text-primary transition"
             >
               Request Quotation
@@ -405,7 +405,7 @@ function HomePage() {
                   </h3>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <Link
-                      to="/quotation"
+                      to="/request-quotation"
                       className="inline-flex items-center gap-1.5 rounded-sm bg-primary text-primary-foreground px-3 py-2 text-xs font-bold uppercase tracking-wider hover:bg-primary-light transition"
                     >
                       <FileText className="h-3.5 w-3.5" /> Request Price
@@ -499,7 +499,7 @@ function HomePage() {
           </div>
           <div className="flex flex-wrap gap-3 lg:justify-end">
             <Link
-              to="/quotation"
+              to="/request-quotation"
               className="inline-flex items-center gap-2 rounded-md bg-secondary text-secondary-foreground px-6 py-4 text-sm font-bold uppercase tracking-wider hover:bg-secondary-light transition shadow-elevated"
             >
               Request Quotation <ArrowRight className="h-4 w-4" />
