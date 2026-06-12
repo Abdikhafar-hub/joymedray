@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero } from "@/components/site/PageHero";
-import { SOLUTIONS_BY_SLUG, SOLUTIONS } from "@/lib/solutions";
+import { SOLUTIONS_BY_SLUG, SOLUTIONS, type Solution } from "@/lib/solutions";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import { whatsappLink } from "@/lib/site";
 
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/solutions/$slug")({
 });
 
 function SolutionDetail() {
-  const { sol } = Route.useLoaderData();
+  const { sol } = Route.useLoaderData() as { sol: Solution };
   const related = SOLUTIONS.filter((s) => s.slug !== sol.slug).slice(0, 3);
 
   return (
