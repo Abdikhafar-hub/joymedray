@@ -5,8 +5,14 @@ import { SOLUTIONS } from "@/lib/solutions";
 import { useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import img from "@/assets/about-warehouse.jpg";
+import { z } from "zod";
+
+const quotationSearchSchema = z.object({
+  product: z.string().optional().catch(""),
+});
 
 export const Route = createFileRoute("/request-quotation")({
+  validateSearch: (search) => quotationSearchSchema.parse(search),
   head: () => ({
     meta: [
       { title: "Request a Quotation | Joymedray Ltd" },
@@ -20,7 +26,9 @@ export const Route = createFileRoute("/request-quotation")({
 });
 
 function QuotationPage() {
+  const { product } = Route.useSearch();
   const [sent, setSent] = useState(false);
+  const [scope, setScope] = useState(product ? `Inquiry for: ${product}` : "");
   return (
     <SiteLayout>
       <PageHero
@@ -63,7 +71,7 @@ function QuotationPage() {
                 </div>
                 <div className="sm:col-span-2">
                   <Label>Specific equipment or scope *</Label>
-                  <textarea required rows={5} placeholder="e.g. 16-slice CT scanner + PACS, including installation, training and 2-year AMC." className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm" />
+                  <textarea required rows={5} value={scope} onChange={(e) => setScope(e.target.value)} placeholder="e.g. 16-slice CT scanner + PACS, including installation, training and 2-year AMC." className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm" />
                 </div>
                 <Field label="Approximate budget range" />
                 <Field label="Target installation date" type="date" />

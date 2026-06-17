@@ -1,30 +1,74 @@
-import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { Link, useSearch, useNavigate } from "@tanstack/react-router";
+import { useState, useEffect } from "react";
 import { Search, ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { NAV } from "@/lib/site";
 
 const CATEGORIES = [
-  "All categories",
-  "Diagnostic Imaging",
-  "Cardiology",
-  "Operating Theatre",
-  "Laboratory",
-  "ICU & Critical Care",
-  "Dialysis",
-  "Neonatal & Maternity",
-  "Dental",
-  "Ophthalmology",
-  "Rehabilitation",
-  "Hospital Furniture",
-  "Medical Consumables",
-  "CSSD",
-  "Medical Gas",
-  "Healthcare IT",
+  { name: "All categories", slug: "all" },
+  { name: "Diagnostic Imaging", slug: "diagnostic-imaging" },
+  { name: "Cardiology", slug: "cardiology" },
+  { name: "Operating Theatre", slug: "operating-theatre" },
+  { name: "Laboratory", slug: "laboratory" },
+  { name: "ICU & Critical Care", slug: "icu-critical-care" },
+  { name: "Dialysis", slug: "dialysis" },
+  { name: "Neonatal & Maternity", slug: "neonatal-maternity" },
+  { name: "Dental", slug: "dental" },
+  { name: "Ophthalmology", slug: "ophthalmology" },
+  { name: "Rehabilitation", slug: "rehabilitation" },
+  { name: "Hospital Furniture", slug: "hospital-furniture" },
+  { name: "Medical Consumables", slug: "medical-consumables" },
+  { name: "CSSD", slug: "cssd" },
+  { name: "Medical Gas", slug: "medical-gas" },
+  { name: "Healthcare IT", slug: "healthcare-it" },
 ];
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const searchParams = useSearch({ strict: false }) as any;
+  const navigate = useNavigate();
+
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [searchQuery, setSearchQuery] = useState("");
+
+  // Keep state synchronized with URL search params (e.g. from products page filters or direct links)
+  useEffect(() => {
+    if (searchParams) {
+      if (searchParams.category) {
+        // Find match in our categories list
+        const matched = CATEGORIES.find(
+          (c) => c.slug.toLowerCase() === searchParams.category.toLowerCase()
+        );
+        setSelectedCategory(matched?.slug || "all");
+      } else {
+        setSelectedCategory("all");
+      }
+      setSearchQuery(searchParams.q || "");
+    }
+  }, [searchParams?.category, searchParams?.q]);
+
+  const handleCategoryChange = (slug: string) => {
+    setSelectedCategory(slug);
+    navigate({
+      to: "/products",
+      search: {
+        category: slug === "all" ? undefined : slug,
+        q: searchQuery || undefined,
+      },
+    });
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    navigate({
+      to: "/products",
+      search: {
+        category: selectedCategory === "all" ? undefined : selectedCategory,
+        q: searchQuery || undefined,
+      },
+    });
+  };
+
   return (
     <header className="sticky top-0 z-40 bg-background border-b border-border shadow-card">
       {/* Logo + Search row */}
@@ -32,17 +76,19 @@ export function Header() {
         <Logo />
 
         <form
-          action="/products"
+          onSubmit={handleSubmit}
           className="hidden md:flex items-stretch h-12 rounded-md border border-border bg-background shadow-card overflow-hidden focus-within:ring-2 focus-within:ring-secondary/40"
         >
           <div className="relative">
             <select
               name="category"
+              value={selectedCategory}
+              onChange={(e) => handleCategoryChange(e.target.value)}
               className="h-full pl-4 pr-9 text-sm font-medium text-foreground bg-muted/40 border-r border-border appearance-none cursor-pointer focus:outline-none"
               aria-label="Search category"
             >
               {CATEGORIES.map((c) => (
-                <option key={c}>{c}</option>
+                <option key={c.slug} value={c.slug}>{c.name}</option>
               ))}
             </select>
             <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -50,6 +96,8 @@ export function Header() {
           <input
             type="search"
             name="q"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search medical equipment, manufacturers, solutions…"
             className="flex-1 px-4 text-sm placeholder:text-muted-foreground bg-transparent focus:outline-none"
           />

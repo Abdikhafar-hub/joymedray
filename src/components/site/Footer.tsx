@@ -40,8 +40,8 @@ const COLS = [
 
 export function Footer() {
   return (
-    <footer className="bg-primary text-primary-foreground">
-      <div className="container-px mx-auto max-w-[1400px] py-16 grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <footer className="bg-[#08172B] text-primary-foreground border-t border-white/5 relative z-10 shadow-[0_-15px_30px_-5px_rgba(0,0,0,0.3)]">
+      <div className="container-px mx-auto max-w-[1400px] pt-24 pb-16 grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo inverse />
           <p className="mt-6 text-sm leading-relaxed text-white/70 max-w-md">

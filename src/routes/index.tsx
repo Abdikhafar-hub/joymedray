@@ -26,6 +26,10 @@ import {
   MessageCircle,
   FileText,
   ChevronRight,
+  Smile,
+  Users,
+  BadgeCheck,
+  Sparkles,
 } from "lucide-react";
 
 import { SiteLayout } from "@/components/site/SiteLayout";
@@ -47,6 +51,13 @@ import pVent from "@/assets/product-ventilator.jpg";
 import projHospital from "@/assets/project-hospital.jpg";
 import projLab from "@/assets/project-lab.jpg";
 import projRadiology from "@/assets/project-radiology.jpg";
+import expertiseOR from "@/assets/expertise-or.png";
+import expertiseLab from "@/assets/expertise-lab.png";
+import expertiseInfra from "@/assets/expertise-infrastructure.png";
+import solDentalVert from "@/assets/solution-dental-vertical.png";
+import solIcuNarrow from "@/assets/solution-icu-narrow.png";
+import solDental from "@/assets/solution-dental.jpg";
+import solOphth from "@/assets/solution-ophthalmology.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -184,9 +195,7 @@ function HomePage() {
           height={1080}
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/95 via-primary/85 to-primary/70" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,oklch(0.55_0.13_153/0.18),transparent_55%)]" />
-
+        {/* Hero Content */}
         <div className="relative container-px mx-auto max-w-[1400px] py-24 lg:py-36">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 backdrop-blur px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white/90">
             <span className="h-1.5 w-1.5 rounded-full bg-secondary-light" />
@@ -241,76 +250,396 @@ function HomePage() {
       <div className="md:h-20" />
 
       {/* CORE EXPERTISE */}
-      <section className="bg-background py-20">
+      <section className="bg-background py-20 lg:py-28" id="core-expertise">
         <div className="container-px mx-auto max-w-[1400px]">
-          <SectionEyebrow>Our Core Expertise</SectionEyebrow>
-          <SectionHeading>
-            Twelve disciplines, one healthcare technology partner.
-          </SectionHeading>
-          <p className="mt-4 max-w-2xl text-muted-foreground">
-            From greenfield hospital development to single-equipment service contracts, our teams
-            span the full spectrum of clinical, technical and infrastructure expertise required to
-            run a modern healthcare facility.
-          </p>
 
-          <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {EXPERTISE.map(({ icon: Icon, label }) => (
-              <div
-                key={label}
-                className="group bg-surface rounded-md border border-border p-5 flex items-center gap-4 hover:border-secondary hover:bg-background hover:shadow-card transition"
-              >
-                <div className="h-11 w-11 shrink-0 grid place-items-center rounded-md bg-primary text-primary-foreground group-hover:bg-secondary transition">
-                  <Icon className="h-5 w-5" />
+          {/* ─── ROW 1: Heading left + Image & Clinical Excellence right ─── */}
+          <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-x-14 gap-y-10 items-start">
+            <div className="max-w-xl pt-2">
+              <SectionEyebrow>Our Core Expertise</SectionEyebrow>
+              <h2 className="mt-3 font-display font-extrabold text-primary text-3xl sm:text-4xl lg:text-[2.65rem] tracking-tight leading-[1.12]">
+                Twelve disciplines,{"\n"}one healthcare technology{" "}
+                <span className="text-secondary">partner.</span>
+              </h2>
+              <p className="mt-5 text-muted-foreground leading-relaxed text-[0.95rem] max-w-lg">
+                From greenfield hospital development to single-equipment service
+                contracts, our teams span the full spectrum of clinical, technical
+                and infrastructure expertise required to run a modern healthcare
+                facility.
+              </p>
+            </div>
+            <div className="rounded-[8px] overflow-hidden shadow-card h-[180px] md:h-[240px] relative group">
+              <img src={expertiseOR} alt="Modern hospital operating room" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
+              <div className="relative h-full p-4 md:p-6 flex flex-col justify-between text-white z-10">
+                <div className="h-10 w-10 grid place-items-center rounded-[8px] bg-white/10 border border-white/20 text-secondary-light">
+                  <ShieldCheck className="h-5 w-5" />
                 </div>
-                <span className="font-display font-semibold text-primary text-[0.95rem] leading-snug">
-                  {label}
-                </span>
+                <div>
+                  <h3 className="text-white font-display font-bold text-[0.95rem] md:text-[1.1rem] leading-snug line-clamp-2">Clinical Excellence</h3>
+                  <p className="mt-1 text-white/80 text-[0.75rem] md:text-[0.82rem] leading-relaxed line-clamp-2">
+                    Solutions designed around patient outcomes and operational safety.
+                  </p>
+                </div>
               </div>
-            ))}
+            </div>
           </div>
+
+          {/* ─── ROW 2: Healthcare Infra (dark) | Diagnostic | Clinical Labs | Wide Image | Critical Care ─── */}
+          <div className="mt-6 grid grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_2.4fr] gap-3 md:gap-4">
+            {/* Healthcare Infrastructure — dark navy */}
+            <div className="rounded-[8px] bg-gradient-to-br from-[oklch(0.27_0.06_255)] to-[oklch(0.22_0.05_255)] text-white p-4 md:p-6 flex flex-col justify-between shadow-card min-h-[170px] md:min-h-[220px]">
+              <div className="h-10 w-10 grid place-items-center rounded-[8px] bg-white/10 text-secondary-light">
+                <Building2 className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="text-white font-display font-bold text-[0.95rem] md:text-[1.05rem] leading-snug line-clamp-2">Healthcare Infrastructure</h3>
+                <p className="mt-1 text-white/60 text-[0.75rem] md:text-[0.8rem] leading-relaxed line-clamp-2">
+                  Design, build and upgrade of future-ready healthcare facilities.
+                </p>
+                <Link to="/solutions" className="mt-2 md:mt-3 inline-flex items-center gap-1.5 text-secondary-light text-[0.68rem] md:text-[0.7rem] font-bold uppercase tracking-wider hover:text-white transition">
+                  Explore more <ArrowRight className="h-3 w-3" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Diagnostic Imaging — white */}
+            <div className="rounded-[8px] bg-white border border-border p-4 md:p-6 flex flex-col justify-between shadow-card min-h-[170px] md:min-h-[220px]">
+              <div className="h-10 w-10 grid place-items-center rounded-[8px] bg-secondary/10 text-secondary">
+                <Activity className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="font-display font-bold text-primary text-[0.95rem] md:text-[1.05rem] leading-snug line-clamp-2">Diagnostic Imaging</h3>
+                <p className="mt-1 text-muted-foreground text-[0.75rem] md:text-[0.8rem] leading-relaxed line-clamp-2">
+                  Advanced imaging solutions for accurate diagnosis.
+                </p>
+                <Link to="/solutions" className="mt-2 md:mt-3 inline-flex items-center gap-1.5 text-secondary text-[0.68rem] md:text-[0.7rem] font-bold uppercase tracking-wider hover:text-primary transition">
+                  Explore more <ArrowRight className="h-3 w-3" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Clinical Laboratories — white */}
+            <div className="rounded-[8px] bg-white border border-border p-4 md:p-6 flex flex-col justify-between shadow-card min-h-[170px] md:min-h-[220px]">
+              <div className="h-10 w-10 grid place-items-center rounded-[8px] bg-secondary/10 text-secondary">
+                <FlaskConical className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="font-display font-bold text-primary text-[0.95rem] md:text-[1.05rem] leading-snug line-clamp-2">Clinical Laboratories</h3>
+                <p className="mt-1 text-muted-foreground text-[0.75rem] md:text-[0.8rem] leading-relaxed line-clamp-2">
+                  End-to-end lab solutions and automation systems.
+                </p>
+                <Link to="/solutions" className="mt-2 md:mt-3 inline-flex items-center gap-1.5 text-secondary text-[0.68rem] md:text-[0.7rem] font-bold uppercase tracking-wider hover:text-primary transition">
+                  Explore more <ArrowRight className="h-3 w-3" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Combined Wide Image + Critical Care Card */}
+            <div className="rounded-[8px] overflow-hidden shadow-card min-h-[170px] md:min-h-[220px] relative group col-span-2 lg:col-span-1">
+              <img src={expertiseLab} alt="Clinical laboratory — Joymedray" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
+              <div className="relative h-full p-4 md:p-6 flex flex-col justify-between text-white z-10 min-h-[170px] md:min-h-[220px]">
+                <div className="h-10 w-10 grid place-items-center rounded-[8px] bg-white/10 border border-white/20 text-secondary-light">
+                  <HeartPulse className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-white font-display font-bold text-[0.95rem] md:text-[1.05rem] leading-snug line-clamp-2">Critical Care</h3>
+                  <p className="mt-1 text-white/80 text-[0.75rem] md:text-[0.8rem] leading-relaxed line-clamp-2">
+                    Life-saving equipment for critical care environments.
+                  </p>
+                  <Link to="/solutions" className="mt-2 md:mt-3 inline-flex items-center gap-1.5 text-secondary-light text-[0.68rem] md:text-[0.7rem] font-bold uppercase tracking-wider hover:text-white transition">
+                    Explore more <ArrowRight className="h-3 w-3" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-4 grid grid-cols-2 lg:grid-cols-[2.2fr_1.2fr_1.6fr] gap-3 md:gap-4">
+            {/* Combined Image + Dialysis Solutions Card */}
+            <div className="rounded-[8px] overflow-hidden shadow-card min-h-[170px] md:min-h-[240px] relative group">
+              <img src={expertiseInfra} alt="Hospital infrastructure — Joymedray" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
+              <div className="relative h-full p-4 md:p-6 flex flex-col justify-between text-white z-10 min-h-[170px] md:min-h-[240px]">
+                <div className="h-10 w-10 grid place-items-center rounded-[8px] bg-white/10 border border-white/20 text-secondary-light">
+                  <Droplets className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-white font-display font-bold text-[0.95rem] md:text-[1.05rem] leading-snug line-clamp-2">Dialysis Solutions</h3>
+                  <p className="mt-1 text-white/80 text-[0.75rem] md:text-[0.8rem] leading-relaxed line-clamp-2">
+                    Reliable and efficient dialysis equipment and support.
+                  </p>
+                  <Link to="/solutions" className="mt-2 md:mt-3 inline-flex items-center gap-1.5 text-secondary-light text-[0.68rem] md:text-[0.7rem] font-bold uppercase tracking-wider hover:text-white transition">
+                    Explore more <ArrowRight className="h-3 w-3" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Biomedical Engineering — GREEN gradient */}
+            <div className="rounded-[8px] bg-gradient-to-br from-[oklch(0.50_0.14_153)] to-[oklch(0.42_0.12_153)] text-white p-4 md:p-6 flex flex-col justify-between shadow-card min-h-[170px] md:min-h-[240px]">
+              <div className="h-10 w-10 grid place-items-center rounded-[8px] bg-white/15 text-white">
+                <Wrench className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="text-white font-display font-bold text-[0.95rem] md:text-[1.1rem] leading-snug line-clamp-2">Biomedical Engineering</h3>
+                <p className="mt-1 text-white/75 text-[0.75rem] md:text-[0.8rem] leading-relaxed line-clamp-2">
+                  Expert maintenance, calibration and technical support services.
+                </p>
+                <Link to="/solutions" className="mt-2 md:mt-3 inline-flex items-center gap-1.5 text-white/90 text-[0.68rem] md:text-[0.7rem] font-bold uppercase tracking-wider hover:text-white transition">
+                  Explore more <ArrowRight className="h-3 w-3" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Compact Discipline List — right side */}
+            <div className="rounded-[8px] bg-white border border-border p-4 md:p-6 shadow-card min-h-[170px] md:min-h-[240px] flex flex-col justify-between col-span-2 lg:col-span-1">
+              <div className="grid grid-cols-2 gap-x-3 gap-y-3 md:gap-x-5 md:gap-y-4">
+                {[
+                  { icon: Wind, label: "Medical Gas Systems" },
+                  { icon: Stethoscope, label: "Operating Theatres" },
+                  { icon: Layers, label: "Hospital Furniture" },
+                  { icon: ShieldCheck, label: "Preventive Maintenance" },
+                  { icon: MonitorSmartphone, label: "Healthcare IT" },
+                  { icon: GraduationCap, label: "Training & Capacity Building" },
+                ].map(({ icon: Icon, label }) => (
+                  <div key={label} className="group flex items-center gap-1.5 md:gap-2.5 pb-1.5 md:pb-2.5 border-b-2 border-secondary/25 hover:border-secondary transition cursor-pointer">
+                    <div className="h-7 w-7 md:h-8 md:w-8 shrink-0 grid place-items-center rounded-full bg-surface text-secondary group-hover:bg-secondary/10 transition">
+                      <Icon className="h-3.5 w-3.5" />
+                    </div>
+                    <span className="font-display font-semibold text-primary text-[0.7rem] md:text-[0.78rem] leading-tight line-clamp-1">
+                      {label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
         </div>
       </section>
 
       {/* HEALTHCARE SOLUTIONS */}
-      <section className="bg-surface py-20">
+      <section className="bg-white py-20 lg:py-28" id="healthcare-solutions">
         <div className="container-px mx-auto max-w-[1400px]">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <SectionEyebrow>Healthcare Solutions</SectionEyebrow>
-              <SectionHeading>End-to-end hospital department solutions.</SectionHeading>
-            </div>
-            <Link
-              to="/solutions"
-              className="inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-secondary hover:text-primary transition"
-            >
-              View all solutions <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
 
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {SOLUTIONS.map((s) => (
+          {/* ─── TOP AREA: Intro left + Hero image center + 2x2 cards right ─── */}
+          <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr_1fr] gap-x-6 gap-y-10 items-start">
+
+            {/* LEFT — Sticky intro column */}
+            <div className="lg:sticky lg:top-32 lg:self-start">
+              <SectionEyebrow>Healthcare Solutions</SectionEyebrow>
+              <h2 className="mt-3 font-display font-extrabold text-primary text-3xl sm:text-4xl lg:text-[2.6rem] tracking-tight leading-[1.08]">
+                End-to-end hospital department{" "}
+                <span className="text-secondary">solutions.</span>
+              </h2>
+              <p className="mt-5 text-muted-foreground leading-relaxed text-[0.88rem] max-w-[200px]">
+                From planning to execution and lifecycle support, we design and deliver future-ready healthcare departments that enhance clinical outcomes and operational efficiency.
+              </p>
               <Link
                 to="/solutions"
-                key={s.title}
-                className="group relative h-72 rounded-md overflow-hidden bg-primary shadow-card"
+                className="mt-8 inline-flex items-center gap-1.5 text-secondary text-[0.72rem] font-bold uppercase tracking-[0.18em] hover:text-primary transition"
               >
-                <img
-                  src={s.img}
-                  alt={s.title}
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover opacity-70 group-hover:opacity-50 group-hover:scale-105 transition-all duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/60 to-transparent" />
-                <div className="absolute inset-0 p-6 flex flex-col justify-end text-white">
-                  <h3 className="text-white font-display font-bold text-xl tracking-tight">{s.title}</h3>
-                  <p className="mt-1.5 text-sm text-white/80 max-w-xs">{s.desc}</p>
-                  <span className="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-secondary-light">
-                    Enquire now <ChevronRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
+                View all solutions <ArrowRight className="h-3.5 w-3.5" />
               </Link>
-            ))}
+            </div>
+
+            {/* CENTER — Combined Operating Theatre Image + Text Overlay */}
+            <div className="rounded-[10px] overflow-hidden shadow-card h-[320px] lg:h-[360px] relative group">
+              <img
+                src={solOr}
+                alt="Modern operating theatre — Joymedray"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent" />
+              <div className="relative h-full p-6 flex flex-col justify-between text-white z-10">
+                <div className="h-11 w-11 shrink-0 grid place-items-center rounded-[8px] bg-white/10 border border-white/20 text-secondary-light">
+                  <Stethoscope className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-white font-display font-bold text-[1.05rem] leading-snug">Operating Theatre Solutions</h3>
+                  <p className="mt-1.5 text-white/80 text-[0.8rem] leading-relaxed">
+                    Complete theatre setup, surgical lights, pendants, tables, anaesthesia and monitoring systems.
+                  </p>
+                  <Link to="/solutions" className="mt-3 inline-flex items-center gap-1.5 text-secondary-light text-[0.7rem] font-bold uppercase tracking-wider hover:text-white transition">
+                    Explore more <ArrowRight className="h-3 w-3" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* RIGHT — 2x2 white solution cards */}
+            <div className="grid grid-cols-2 gap-4">
+              {/* Diagnostic Imaging */}
+              <div className="rounded-[10px] bg-white border border-border p-5 shadow-card flex flex-col justify-between min-h-[170px]">
+                <div className="h-10 w-10 grid place-items-center rounded-[8px] bg-secondary/10 text-secondary">
+                  <Activity className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="font-display font-bold text-primary text-[0.95rem] leading-snug">Diagnostic Imaging</h3>
+                  <p className="mt-1 text-muted-foreground text-[0.78rem] leading-relaxed">
+                    Advanced imaging systems for accurate diagnosis and clinical excellence.
+                  </p>
+                  <Link to="/solutions" className="mt-2 inline-flex items-center gap-1.5 text-secondary text-[0.68rem] font-bold uppercase tracking-wider hover:text-primary transition">
+                    Explore more <ArrowRight className="h-3 w-3" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* Clinical Laboratory */}
+              <div className="rounded-[10px] bg-white border border-border p-5 shadow-card flex flex-col justify-between min-h-[170px]">
+                <div className="h-10 w-10 grid place-items-center rounded-[8px] bg-secondary/10 text-secondary">
+                  <FlaskConical className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="font-display font-bold text-primary text-[0.95rem] leading-snug">Clinical Laboratory</h3>
+                  <p className="mt-1 text-muted-foreground text-[0.78rem] leading-relaxed">
+                    Complete laboratory solutions for modern healthcare facilities.
+                  </p>
+                  <Link to="/solutions" className="mt-2 inline-flex items-center gap-1.5 text-secondary text-[0.68rem] font-bold uppercase tracking-wider hover:text-primary transition">
+                    Explore more <ArrowRight className="h-3 w-3" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* ICU & Critical Care */}
+              <div className="rounded-[10px] bg-white border border-border p-5 shadow-card flex flex-col justify-between min-h-[170px]">
+                <div className="h-10 w-10 grid place-items-center rounded-[8px] bg-secondary/10 text-secondary">
+                  <HeartPulse className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="font-display font-bold text-primary text-[0.95rem] leading-snug">ICU & Critical Care</h3>
+                  <p className="mt-1 text-muted-foreground text-[0.78rem] leading-relaxed">
+                    Intensive care solutions with advanced life support and monitoring.
+                  </p>
+                  <Link to="/solutions" className="mt-2 inline-flex items-center gap-1.5 text-secondary text-[0.68rem] font-bold uppercase tracking-wider hover:text-primary transition">
+                    Explore more <ArrowRight className="h-3 w-3" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* Dialysis Centre */}
+              <div className="rounded-[10px] bg-white border border-border p-5 shadow-card flex flex-col justify-between min-h-[170px]">
+                <div className="h-10 w-10 grid place-items-center rounded-[8px] bg-secondary/10 text-secondary">
+                  <Droplets className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="font-display font-bold text-primary text-[0.95rem] leading-snug">Dialysis Centre</h3>
+                  <p className="mt-1 text-muted-foreground text-[0.78rem] leading-relaxed">
+                    End-to-end dialysis center setup and equipment support.
+                  </p>
+                  <Link to="/solutions" className="mt-2 inline-flex items-center gap-1.5 text-secondary text-[0.68rem] font-bold uppercase tracking-wider hover:text-primary transition">
+                    Explore more <ArrowRight className="h-3 w-3" />
+                  </Link>
+                </div>
+              </div>
+            </div>
           </div>
+
+          {/* ─── LOWER ROW: Dental overlay | Ophthalmology overlay | Green CTA corridor overlay ─── */}
+          <div className="mt-20 lg:mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.5fr] gap-4">
+
+            {/* Combined Dental Clinic Card */}
+            <div className="rounded-[10px] overflow-hidden shadow-card min-h-[320px] relative group">
+              <img
+                src={solDentalVert}
+                alt="Modern dental clinic — Joymedray"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent" />
+              <div className="relative h-full p-6 flex flex-col justify-between text-white z-10 min-h-[320px]">
+                <div className="h-10 w-10 grid place-items-center rounded-[8px] bg-white/10 border border-white/20 text-secondary-light">
+                  <Smile className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-white font-display font-bold text-[1.05rem] leading-snug">Dental Clinic</h3>
+                  <p className="mt-1.5 text-white/80 text-[0.8rem] leading-relaxed">
+                    Complete dental setup with chairs, instruments and sterilization solutions.
+                  </p>
+                  <Link to="/solutions" className="mt-3 inline-flex items-center gap-1.5 text-secondary-light text-[0.7rem] font-bold uppercase tracking-wider hover:text-white transition">
+                    Explore more <ArrowRight className="h-3 w-3" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Combined Ophthalmology Centre Card */}
+            <div className="rounded-[10px] overflow-hidden shadow-card min-h-[320px] relative group">
+              <img
+                src={solOphth}
+                alt="Ophthalmology center — Joymedray"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent" />
+              <div className="relative h-full p-6 flex flex-col justify-between text-white z-10 min-h-[320px]">
+                <div className="h-10 w-10 grid place-items-center rounded-[8px] bg-white/10 border border-white/20 text-secondary-light">
+                  <Eye className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-white font-display font-bold text-[1.05rem] leading-snug">Ophthalmology Centre</h3>
+                  <p className="mt-1.5 text-white/80 text-[0.8rem] leading-relaxed">
+                    Advanced ophthalmic devices for diagnostics and surgical procedures.
+                  </p>
+                  <Link to="/solutions" className="mt-3 inline-flex items-center gap-1.5 text-secondary-light text-[0.7rem] font-bold uppercase tracking-wider hover:text-white transition">
+                    Explore more <ArrowRight className="h-3 w-3" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Combined Green CTA & Corridor Image Card */}
+            <div className="rounded-[10px] overflow-hidden shadow-card min-h-[320px] relative group sm:col-span-2 lg:col-span-1">
+              <img
+                src={solIcuNarrow}
+                alt="Hospital ICU corridor — Joymedray"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.30_0.08_153/0.95)] via-[oklch(0.35_0.10_153/0.85)] to-[oklch(0.45_0.12_153/0.60)]" />
+              <div className="relative h-full p-7 flex flex-col justify-between text-white z-10 min-h-[320px]">
+                <div className="h-10 w-10 grid place-items-center rounded-[8px] bg-white/15 text-white">
+                  <Sparkles className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-white font-display font-bold text-xl leading-snug">
+                    Need a complete department setup?
+                  </h3>
+                  <p className="mt-2 text-white/80 text-[0.82rem] leading-relaxed">
+                    Talk to our biomedical team for customized solutions.
+                  </p>
+                  <Link
+                    to="/contact"
+                    className="mt-5 inline-flex items-center gap-2 rounded-[6px] bg-white text-primary px-5 py-2.5 text-[0.78rem] font-bold hover:bg-white/95 transition shadow-card"
+                  >
+                    Talk to an Expert <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* ─── BOTTOM TRUST STRIP ─── */}
+          <div className="mt-10 rounded-[10px] bg-surface border border-border shadow-card">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border">
+              {[
+                { icon: BadgeCheck, title: "Quality & Compliance", desc: "ISO certified & NABL compliant solutions." },
+                { icon: Wrench, title: "End-to-End Support", desc: "From design to maintenance and upgrades." },
+                { icon: Users, title: "Expert Team", desc: "Biomedical engineers with domain expertise." },
+                { icon: Headphones, title: "After-Sales Service", desc: "Reliable AMC and lifecycle support." },
+              ].map(({ icon: Icon, title, desc }) => (
+                <div key={title} className="p-5 flex items-start gap-3">
+                  <div className="h-9 w-9 shrink-0 grid place-items-center rounded-full bg-secondary/10 text-secondary">
+                    <Icon className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <h4 className="font-display font-bold text-primary text-[0.85rem] leading-snug">{title}</h4>
+                    <p className="mt-0.5 text-muted-foreground text-[0.75rem] leading-relaxed">{desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
         </div>
       </section>
 
@@ -485,7 +814,6 @@ function HomePage() {
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover opacity-25"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/70" />
         <div className="relative container-px mx-auto max-w-[1400px] py-20 grid lg:grid-cols-[1.4fr_1fr] gap-10 items-center">
           <div>
             <SectionEyebrow inverse>Plan your healthcare project with Joymedray</SectionEyebrow>
@@ -522,9 +850,8 @@ function HomePage() {
 function SectionEyebrow({ children, inverse = false }: { children: React.ReactNode; inverse?: boolean }) {
   return (
     <p
-      className={`inline-flex items-center gap-2 text-[0.72rem] font-bold uppercase tracking-[0.22em] ${
-        inverse ? "text-secondary-light" : "text-secondary"
-      }`}
+      className={`inline-flex items-center gap-2 text-[0.72rem] font-bold uppercase tracking-[0.22em] ${inverse ? "text-secondary-light" : "text-secondary"
+        }`}
     >
       <span className="h-px w-8 bg-current" />
       {children}
