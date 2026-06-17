@@ -72,8 +72,8 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 bg-background border-b border-border shadow-card">
       {/* Logo + Search row */}
-      <div className="container-px mx-auto max-w-[1400px] grid grid-cols-[auto_1fr_auto] sm:grid-cols-[auto_1fr_auto] items-center gap-4 py-4">
-        <Logo />
+      <div className="container-px mx-auto max-w-[1400px] flex items-center justify-between md:grid md:grid-cols-[auto_1fr_auto] gap-4 py-2.5 sm:py-3">
+        <Logo inHeader={true} />
 
         <form
           onSubmit={handleSubmit}
